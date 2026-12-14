@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>freehomes.net</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/status.css">
+</head>
+
+<!--
+  parked.html: the domain after it was sold (2014 onwards)
+  When an old domain expires, resellers often buy it and fill it with a
+  "parked" page of advertising links. The keywords for those links come
+  from what used to be at the address: here, the cat, the poems, the
+  guestbook spam and the homepage itself.
+
+  This is a parody of a generic template, not of any real company.
+  No link leaves the page. Each "related search" only changes the
+  #fragment, and the matching .parked-reply is shown with :target
+  (status.css, section 4). The search form sends its words back to this
+  same page, where nothing reads them.
+-->
+
+<body class="parked">
+
+  <header class="parked-top">
+    <b>freehomes.net</b>
+    <a class="parked-buy" href="#buy">This domain may be for sale</a>
+  </header>
+
+  <main class="parked-main">
+    <h1>freehomes.net</h1>
+
+    <form class="parked-search" action="parked.html" method="get" role="search">
+      <label class="sr-only" for="q">Search</label>
+      <input type="search" id="q" name="q" placeholder="Search the web">
+      <button type="submit">Search</button>
+    </form>
+
+    <h2>Related searches</h2>
+    <ul class="parked-links">
+      <li><a href="#cat-insurance">Cat Insurance Quotes</a></li>
+      <li><a href="#poetry">Poetry Competitions 2014</a></li>
+      <li><a href="#watches">Cheap Replica Watches</a></li>
+      <li><a href="#hosting">Free Website Hosting</a></li>
+      <li><a href="#friends">Find Old School Friends</a></li>
+      <li><a href="#memorial">Online Memorial Pages</a></li>
+    </ul>
+
+    <!-- Replies: only the one whose id matches the #fragment is visible -->
+    <p class="parked-reply" id="buy">Make an offer on freehomes.net. Minimum offer: $2,400. This domain has 14 years of history and still receives traffic from old links.</p>
+    <p class="parked-reply" id="cat-insurance">No advertisers are bidding on "Cat Insurance Quotes" right now. Try another related search.</p>
+    <p class="parked-reply" id="poetry">No sponsored results for "Poetry Competitions 2014". Try another related search.</p>
+    <p class="parked-reply" id="watches">"Cheap Replica Watches" is no longer available in your region.</p>
+    <p class="parked-reply" id="hosting">Free website hosting: build your own homepage in minutes. Pages may be removed at any time without notice.</p>
+    <p class="parked-reply" id="friends">0 results for "Find Old School Friends".</p>
+    <p class="parked-reply" id="memorial">0 results for "Online Memorial Pages".</p>
+    <p class="parked-reply" id="privacy">This site uses cookies to remember your visit. It will remember you for longer than it remembered the people who used to live here.</p>
+  </main>
+
+  <p class="archive-note">Archive note: freehomes.net was bought by a domain reseller in 2014. Parked pages choose their "related searches" from words that used to appear at the address. Every search on this page was taken from marigold's homepage or its guestbook.</p>
+
+  <footer class="parked-foot">
+    &copy; 2014 freehomes.net |
+    <a href="#privacy">Privacy policy</a> |
+    <a href="index.html">What was here before?</a>
+  </footer>
+
+  <div class="status-bar" aria-hidden="true">Done</div>
+
+</body>
+</html>

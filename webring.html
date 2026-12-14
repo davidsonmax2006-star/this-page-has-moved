@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>the meadow ring ~ marigold's homepage</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/homepage.css">
+</head>
+
+<!--
+  webring.html
+  A webring linked homepages into a loop. Each member showed the same
+  "prev / random / next" buttons, and a central server decided where they
+  went. When the ring's server died, every button on every member site
+  stopped working at once.
+
+  The "random" button is random without JavaScript: four links are stacked
+  and take turns on top, many times a second (homepage.css, section 14).
+  The moment you click decides where you go.
+
+  The member list is a real data table, so it uses <table>, with <th>
+  headers for screen readers. All members are invented.
+-->
+
+<body class="marigold">
+
+  <p class="cached">This is a copy of <b>http://www.meadowring.net/list</b>, saved in 2010 from a mirror. The original page no longer exists. <a href="archive.html">About this copy</a></p>
+
+  <div class="frame">
+
+    <header>
+      <p class="site-title site-title--small">~*~ marigold's homepage ~*~</p>
+      <div class="construction"><span>sorry!! this page is always under construction</span></div>
+    </header>
+
+    <div class="columns">
+
+      <nav class="nav panel ghosts" aria-label="marigold's pages">
+        <h2>go to...</h2>
+        <ul>
+          <li><a href="index.html" data-status="http://freehomes.net/Meadow/Petal/4040/index.html (saved)">home</a></li>
+          <li><a href="poems.html" data-status="http://freehomes.net/Meadow/Petal/4040/poems.html (text saved in 2010, some lines lost)">my poems</a></li>
+          <li><a href="cat.html" data-status="http://freehomes.net/Meadow/Petal/4040/pixel.html (text saved, all 6 photos lost)">pixel (my cat)</a></li>
+          <li><a href="links.html" data-status="http://freehomes.net/Meadow/Petal/4040/links.html (saved; most of the links in it are dead)">cool links!!</a></li>
+          <li><a href="guestbook.html" data-status="http://freehomes.net/cgi-bin/guestbook.pl?id=4040 (script deleted in 2009, entries saved as text)">sign my guestbook</a></li>
+          <li><a href="webring.html" aria-current="page" data-status="http://www.meadowring.net/ (you are here)">the meadow ring</a></li>
+          <li><a href="about.html" data-status="http://freehomes.net/Meadow/Petal/4040/about.html (saved)">about me</a></li>
+        </ul>
+        <p class="extra small">
+          <a href="source.html" data-status="view-source:http://freehomes.net/Meadow/Petal/4040/index.html">view source</a><br>
+          <a href="archive.html" data-status="The archive: every saved copy of this page, 1998 to now">the archive</a>
+        </p>
+      </nav>
+
+      <main class="content">
+
+        <section class="panel">
+          <h1>the meadow ring</h1>
+          <p class="rot" style="--rot-delay: 10s">the meadow ring is a ring of homepages about nature, cats, poems and feelings. there are 40 of us!! click next to visit the next site in the ring, or random if you feel lucky :)</p>
+
+          <!-- RING BUTTONS. prev and next go where the dead ring server
+               sends them now. Only the first "random" link can be reached
+               with Tab (tabindex="-1" on the others), so keyboard users get
+               one stop instead of four. -->
+          <div class="ring">
+            <b>~ the meadow ring ~</b>
+            <div class="ring-nav">
+              <a href="404.html" data-status="http://www.meadowring.net/prev?id=4040 (404 Not Found)">&laquo; prev</a>
+              <span class="ring-random">
+                <a href="404.html" data-status="http://www.meadowring.net/random (somewhere)">random</a>
+                <a href="parked.html" tabindex="-1" data-status="http://www.meadowring.net/random (somewhere)">random</a>
+                <a href="gone.html" tabindex="-1" data-status="http://www.meadowring.net/random (somewhere)">random</a>
+                <a href="moved-1.html" tabindex="-1" data-status="http://www.meadowring.net/random (somewhere)">random</a>
+              </span>
+              <a href="parked.html" data-status="http://www.meadowring.net/next?id=4040 (domain for sale)">next &raquo;</a>
+              <a href="#members" data-status="Jump to the list of members">list</a>
+            </div>
+          </div>
+          <p class="archive-note">Archive note: the ring's server went offline in 2009. The buttons still lead somewhere, just not to the next homepage.</p>
+        </section>
+
+        <section class="panel" id="members">
+          <h2>members (10 of 40)</h2>
+          <table class="members">
+            <thead>
+              <tr>
+                <th scope="col">site</th>
+                <th scope="col">made by</th>
+                <th scope="col">joined</th>
+                <th scope="col">today</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>marigold's homepage</td><td>marigold</td><td>1999</td>
+                <td>a copy, saved in 2010 (you are here)</td>
+              </tr>
+              <tr>
+                <td>jess's page</td><td>jess</td><td>1999</td>
+                <td><code>404 Not Found</code></td>
+              </tr>
+              <tr>
+                <td>the willow tree</td><td>sam_w</td><td>1998</td>
+                <td><code>410 Gone</code></td>
+              </tr>
+              <tr>
+                <td>kittens of the world</td><td>catlady2000</td><td>1999</td>
+                <td>domain for sale</td>
+              </tr>
+              <tr>
+                <td>rainy day poems</td><td>ella</td><td>2000</td>
+                <td><code>301</code> to a social media profile, last post 2013</td>
+              </tr>
+              <tr>
+                <td>my garden diary</td><td>mr owusu</td><td>1998</td>
+                <td><code>200 OK</code>: still online, last updated 14/05/2003. Nobody knows who pays for it.</td>
+              </tr>
+              <tr>
+                <td>sky watchers</td><td>orion_kid</td><td>2001</td>
+                <td>now an online casino</td>
+              </tr>
+              <tr>
+                <td>the fairy glen</td><td>rhiannon</td><td>1999</td>
+                <td><code>404 Not Found</code></td>
+              </tr>
+              <tr>
+                <td>bunny's burrow</td><td>bunbun</td><td>2000</td>
+                <td><code>403 Forbidden</code></td>
+              </tr>
+              <tr>
+                <td>moss and stone</td><td>tom</td><td>2002</td>
+                <td><code>503 Service Unavailable</code> since 2011</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="small rot rot--slow">want to join? email the ring master!!</p>
+        </section>
+
+      </main>
+    </div>
+
+    <footer class="footer ghosts" style="--panel: var(--night)">
+      <div class="badges" aria-hidden="true">
+        <span class="badge badge--notepad">made with<br>notepad</span>
+        <span class="badge badge--800">best viewed<br>800 x 600</span>
+        <span class="badge badge--ring">meadow ring<br>member</span>
+        <span class="badge badge--cats">cats rule!!</span>
+      </div>
+      <p>
+        <a href="404.html" data-status="mailto:marigold@freehomes.net (550: mailbox unavailable)">email me!</a> |
+        last updated 25/10/2009 |
+        <span class="best-viewed"></span>
+      </p>
+    </footer>
+
+  </div>
+
+  <div class="status-bar" aria-hidden="true">Done</div>
+
+</body>
+</html>

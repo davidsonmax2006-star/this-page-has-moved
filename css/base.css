@@ -1,0 +1,194 @@
+/* ==========================================================================
+   base.css
+   Shared by every page of "this page has moved".
+
+   1. Tokens (colours and timings)
+   2. Small reset
+   3. The rot system: things decay while you watch
+   4. Ghost links: links you have followed disappear
+   5. Status bar: link addresses at the bottom of the window
+   6. Accessibility helpers and reduced motion
+   ========================================================================== */
+
+
+/* 1. TOKENS ---------------------------------------------------------------
+   Marigold's pages use only colours from the 216-colour "web-safe" palette,
+   where every channel is 00, 33, 66, 99, CC or FF. In 1998 many screens could
+   only show 256 colours, so homepage makers picked from this list. Here it
+   is a constraint taken from research into how these pages were made.
+   The two greys at the bottom are not web-safe on purpose: they belong to
+   the browser and the server, not to marigold. */
+:root {
+  --night: #330066;      /* starry background of marigold's pages */
+  --marigold: #FFCC00;   /* the author's colour; it follows them into the archive */
+  --orange: #FF9900;
+  --paper: #FFFFCC;      /* panels that hold text */
+  --rust: #993300;       /* headings on paper (about 8:1 contrast) */
+  --ink: #000000;
+  --link: #0000FF;       /* default browser blue, kept on purpose */
+  --ghost: #CCCC99;      /* what a visited link looks like when you hover it */
+
+  --chrome: #C0C0C0;     /* Windows 95 / Netscape window grey */
+  --chrome-dark: #808080;
+
+  --rot-time: 240s;      /* how long a block takes to decay completely */
+}
+
+
+/* 2. RESET ----------------------------------------------------------------
+   Only what the layouts rely on. Browser defaults are kept everywhere else,
+   because the default stylesheet is part of how the old web looked. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  /* room for the fixed status bar so it never covers the last line */
+  padding-bottom: 32px;
+}
+
+img {
+  max-width: 100%;
+}
+
+
+/* 3. ROT ------------------------------------------------------------------
+   Anything with class="rot" starts to decay as soon as the page loads: its
+   colour drains, then it blurs and fades. Nothing is removed. It just gets
+   harder to read, the way an old page loses its images, fonts and links one
+   at a time instead of all at once.
+
+   --rot-delay (set inline or per page) staggers the start, so a page falls
+   apart unevenly. "forwards" keeps the final, decayed state. */
+.rot {
+  animation: rot var(--rot-time) linear var(--rot-delay, 0s) forwards;
+}
+
+@keyframes rot {
+  0%   { filter: none; opacity: 1; }
+  30%  { filter: saturate(.4) sepia(.35); }
+  70%  { filter: saturate(0) sepia(.2) blur(.6px); opacity: .75; }
+  100% { filter: saturate(0) blur(2.4px) contrast(.7); opacity: .3; }
+}
+
+/* ATTENTION PRESERVES. While the pointer rests on a block, or keyboard focus
+   is inside it, its decay pauses. It does not reverse: looking slows the loss
+   down but cannot undo it. The dotted outline tells the visitor that their
+   attention is doing something. */
+.rot:hover,
+.rot:focus-within {
+  animation-play-state: paused;
+  outline: 1px dotted currentColor;
+  outline-offset: 4px;
+}
+
+/* Speed variations, so not everything is lost at the same rate. */
+.rot--fast { --rot-time: 75s; }
+.rot--slow { --rot-time: 480s; }
+
+
+/* 4. GHOST LINKS ----------------------------------------------------------
+   Browsers remember which links you have followed (:visited). For privacy
+   reasons :visited may only change colours, and the alpha channel is ignored,
+   so "transparent" does not work. Instead a visited link is painted in the
+   exact colour of the panel behind it (--panel), which makes it vanish.
+
+   The more you explore, the emptier the navigation becomes: the site decays
+   according to your own browsing history. Clearing your history brings every
+   link back. Hovering or focusing a ghost makes it faintly visible again.
+
+   Found in testing: since 2025 Chrome only counts a link as visited if you
+   reached it by clicking from this same site ("partitioned" visited links,
+   another privacy measure). Typing an address into the bar does not count. */
+.ghosts a:visited {
+  color: var(--panel, var(--paper));
+  text-decoration-color: var(--panel, var(--paper));
+}
+
+.ghosts a:visited:hover,
+.ghosts a:visited:focus-visible {
+  color: var(--ghost);
+  text-decoration-color: var(--ghost);
+}
+
+/* Phones and tablets have no hover, so a ghost there could never be found.
+   On those screens visited links stay faintly visible instead. */
+@media (hover: none) {
+  .ghosts a:visited {
+    color: var(--ghost);
+    text-decoration-color: var(--ghost);
+  }
+}
+
+
+/* 5. STATUS BAR -----------------------------------------------------------
+   Old browsers showed a link's address in a grey bar at the bottom of the
+   window before you clicked. Here a link can carry a data-status attribute.
+   On hover or focus, ::after reads it with attr() and pins it to the bottom
+   of the screen with position: fixed, covering the resting bar, which says
+   "Done" (what Netscape and Internet Explorer said when a page had loaded).
+
+   Note: position: fixed stops working inside any element that has a filter
+   or transform, so links with data-status are never put inside .rot. */
+.status-bar,
+a[data-status]:hover::after,
+a[data-status]:focus-visible::after {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 4px 10px;
+  font: 13px/1.4 Verdana, Tahoma, sans-serif;
+  font-style: normal;
+  font-weight: normal;
+  color: var(--ink);
+  background: var(--chrome);
+  border-top: 2px solid #FFFFFF;
+  box-shadow: inset 0 1px 0 var(--chrome-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+
+.status-bar {
+  z-index: 50;
+}
+
+a[data-status]:hover::after,
+a[data-status]:focus-visible::after {
+  content: attr(data-status);
+  z-index: 51;
+}
+
+
+/* 6. ACCESSIBILITY --------------------------------------------------------
+   .sr-only hides text visually but keeps it for screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--marigold);
+  outline-offset: 2px;
+}
+
+/* Visitors who ask their system for less motion get a still version: each
+   block is shown half-decayed instead of changing over time. */
+@media (prefers-reduced-motion: reduce) {
+  .rot {
+    animation: none;
+    filter: saturate(.4) sepia(.35);
+  }
+}

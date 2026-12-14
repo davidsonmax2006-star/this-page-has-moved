@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The archive: marigold's homepage, 1998 to 2026</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/archive.css">
+</head>
+
+<!--
+  archive.html
+  The archive's own page, outside marigold's homepage. It has three parts:
+    1. a timeline of nine "captures", switched with radio buttons and the
+       :checked selector (archive.css, section 2)
+    2. a message from 2026 written in invisible ink (archive.css, section 4)
+    3. a short statement about the work, with sources
+  marigold and freehomes.net are invented. The events they live through are
+  borrowed from real ones, which the captures name.
+-->
+
+<body class="archive">
+
+  <header class="arch-top">
+    <a href="index.html">Back to the copy of marigold's homepage</a>
+  </header>
+
+  <main class="arch">
+
+    <h1>Every saved copy of marigold's homepage</h1>
+    <p class="lede">The address freehomes.net/Meadow/Petal/4040/ held a homepage from 1998 to 2009. These are the moments the archive knows about. Choose a year.</p>
+
+    <section aria-label="Captures by year">
+
+      <!-- The radios must come first: CSS can only reach siblings that
+           come after them. They are visually hidden but stay focusable;
+           Tab to them, then use the arrow keys to move between years. -->
+      <input class="sr-only" type="radio" name="year" id="y1998" checked>
+      <input class="sr-only" type="radio" name="year" id="y2001">
+      <input class="sr-only" type="radio" name="year" id="y2004">
+      <input class="sr-only" type="radio" name="year" id="y2006">
+      <input class="sr-only" type="radio" name="year" id="y2009">
+      <input class="sr-only" type="radio" name="year" id="y2010">
+      <input class="sr-only" type="radio" name="year" id="y2014">
+      <input class="sr-only" type="radio" name="year" id="y2019">
+      <input class="sr-only" type="radio" name="year" id="y2026">
+
+      <div class="years">
+        <label for="y1998"><b>1998</b>200 OK</label>
+        <label for="y2001"><b>2001</b>200 OK</label>
+        <label for="y2004"><b>2004</b>200 OK</label>
+        <label for="y2006"><b>2006</b>200 OK</label>
+        <label for="y2009"><b>2009</b>last day</label>
+        <label for="y2010"><b>2010</b>rescued</label>
+        <label for="y2014"><b>2014</b>parked</label>
+        <label for="y2019"><b>2019</b>lost again</label>
+        <label for="y2026"><b>2026</b>today</label>
+      </div>
+
+      <div class="captures">
+
+        <article class="capture" id="c1998">
+          <div class="thumb" aria-hidden="true"><i class="t-title"></i><i class="t-tape"></i><i class="t-nav"></i><i class="t-main"></i><i class="t-cat"></i><i class="t-extra"></i></div>
+          <div>
+            <h3>8 February 1998</h3>
+            <p class="code">200 OK</p>
+            <p>The first capture. One page, one poem and a cat. The hit counter says 31. Most of those visits are marigold checking that the counter works.</p>
+          </div>
+        </article>
+
+        <article class="capture" id="c2001">
+          <div class="thumb thumb--busy" aria-hidden="true"><i class="t-title"></i><i class="t-tape"></i><i class="t-nav"></i><i class="t-main"></i><i class="t-cat"></i><i class="t-extra"></i></div>
+          <div>
+            <h3>19 June 2001</h3>
+            <p class="code">200 OK</p>
+            <p>The busiest year. Six pages, a guestbook and a place in a webring of 40 homepages. The page still says it is under construction. It always will.</p>
+          </div>
+        </article>
+
+        <article class="capture" id="c2004">
+          <div class="thumb thumb--busy" aria-hidden="true"><i class="t-title"></i><i class="t-tape"></i><i class="t-nav"></i><i class="t-main"></i><i class="t-cat"></i><i class="t-extra"></i></div>
+          <div>
+            <h3>2 September 2004</h3>
+            <p class="code">200 OK</p>
+            <p>The last poem, "ctrl+z". Updates slow down. The first adverts appear in the guestbook, posted by programs that crawl the web looking for forms to fill in.</p>
+          </div>
+        </article>
+
+        <article class="capture" id="c2006">
+          <div class="thumb thumb--sign" aria-hidden="true"><i class="t-title"></i><i class="t-tape"></i><i class="t-nav"></i><i class="t-main"></i><i class="t-cat"></i><i class="t-extra"></i></div>
+          <div>
+            <h3>14 March 2006</h3>
+            <p class="code">200 OK</p>
+            <p>The last real update: "i'm on myspace now!!" Like millions of homepages, this one becomes a signpost to a profile on someone else's platform, where the layout, the rules and the off switch belong to a company.</p>
+          </div>
+        </article>
+
+        <article class="capture" id="c2009">
+          <div class="thumb thumb--notice" aria-hidden="true"><i class="t-title"></i><i class="t-tape"></i><i class="t-nav"></i><i class="t-main"></i><i class="t-cat"></i><i class="t-extra"></i></div>
+          <div>
+            <h3>25 October 2009, 23:59</h3>
+            <p class="code">200 OK, for one more day</p>
+            <p>freehomes.net has announced that every page it hosts will be deleted on 26 October 2009. This is the copy you have been reading. It was saved a minute before midnight.</p>
+            <p>The real model for freehomes is GeoCities, which closed in the United States on 26 October 2009 and took around 38 million user-made pages with it.</p>
+          </div>
+        </article>
+
+        <article class="capture" id="c2010">
+          <div class="thumb thumb--rescued" aria-hidden="true"><i class="t-title"></i><i class="t-tape"></i><i class="t-nav"></i><i class="t-main"></i><i class="t-cat"></i><i class="t-extra"></i></div>
+          <div>
+            <h3>October 2010</h3>
+            <p class="code">rescued, partly</p>
+            <p>Volunteer archivists release what they managed to download from freehomes before the deadline. The HTML of this page survived. Most of the images, the music, the guestbook script and the hit counter did not. Without stars.gif the background turns white, and marigold's pale yellow writing almost disappears into it.</p>
+            <p>Archive Team did this for GeoCities, and released close to a terabyte of it as a torrent a year after the closure.</p>
+          </div>
+        </article>
+
+        <article class="capture" id="c2014">
+          <div class="thumb thumb--parked" aria-hidden="true"><i class="t-title"></i><i class="t-tape"></i><i class="t-nav"></i><i class="t-main"></i><i class="t-cat"></i><i class="t-extra"></i></div>
+          <div>
+            <h3>2014</h3>
+            <p class="code">domain parked</p>
+            <p>The freehomes.net domain expires and is bought by a reseller, who turns it into a page of adverts. The adverts are chosen from words that used to be there. <a href="parked.html">See the parked page</a>.</p>
+          </div>
+        </article>
+
+        <article class="capture" id="c2019">
+          <div class="thumb thumb--profile" aria-hidden="true"><i class="t-title"></i><i class="t-tape"></i><i class="t-nav"></i><i class="t-main"></i><i class="t-cat"></i><i class="t-extra"></i></div>
+          <div>
+            <h3>March 2019</h3>
+            <p class="code">lost again</p>
+            <p>Myspace admits that the music uploaded to it between 2003 and 2015, around 50 million songs by 14 million artists, was lost during a server migration. The four songs marigold's band put up in 2006 are among them.</p>
+            <p>Almost half a million of those songs still exist, because researchers had downloaded them years earlier for a study and later gave them to the Internet Archive.</p>
+          </div>
+        </article>
+
+        <!-- 2026: the message is in invisible ink (archive.css, section 4).
+             tabindex="0" lets keyboard and touch users reveal it too. -->
+        <article class="capture" id="c2026">
+          <div class="thumb thumb--empty" aria-hidden="true"><i class="t-title"></i><i class="t-tape"></i><i class="t-nav"></i><i class="t-main"></i><i class="t-cat"></i><i class="t-extra"></i></div>
+          <div>
+            <h3>Today</h3>
+            <p class="code">0 new captures</p>
+            <p>No new copies. One message received by the archive, reproduced with permission.</p>
+            <p class="ink-hint">It is written in invisible ink. Select the empty box below to read it, or press Tab to reach it.</p>
+            <div class="invisible-ink" tabindex="0">
+              <p>hi. it's marigold. someone sent me a link to this copy and it took me a minute to recognise it. i was fourteen.</p>
+              <p>i don't remember writing most of the poems. i remember the modem, and i remember pixel asleep on the monitor with her tail over the screen. she lived to be nineteen.</p>
+              <p>i don't have a single photo of her that isn't on that page, and the photos on that page are gone. what's left is what i wrote to describe them, for people who couldn't see them. it turns out that was me.</p>
+              <p>please keep the copy up.<br>m.</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- STATEMENT: the work explaining itself, for visitors who want it -->
+    <section class="statement">
+      <h2>About this work</h2>
+      <p><i>this page has moved</i> is a web-artwork about link rot: the slow disappearance of the web's pages, images and links. In 2024 the Pew Research Center found that 38% of the web pages that existed in 2013 could no longer be reached a decade later. Marigold, their homepage and everyone in it are invented. What happens to them is not: each event in the timeline is borrowed from the history of a real platform.</p>
+
+      <h3>How it works</h3>
+      <ul>
+        <li>Most of the text decays while you read it. Resting the pointer on a block, or moving into it with the keyboard, pauses the decay. Nothing reverses it.</li>
+        <li>Links you have followed vanish. The site paints visited links the same colour as the panel behind them, so your own browsing history wears the navigation away. Clear your history and everything comes back.</li>
+        <li>The photos exist only as alt text, the descriptions written for people who can't see images.</li>
+        <li>Every way out leads to a different kind of absence: 404 Not Found, 410 Gone, a 301 redirect that loops forever, or a domain that has been sold.</li>
+        <li>There is no JavaScript. Everything you see and do here is HTML and CSS.</li>
+      </ul>
+
+      <h3>Sources</h3>
+      <ul class="sources">
+        <li>Pew Research Center (2024) <a href="https://www.pewresearch.org/data-labs/2024/05/17/when-online-content-disappears/">When Online Content Disappears</a>.</li>
+        <li>Archive Team, <a href="https://wiki.archiveteam.org/index.php/Geocities">GeoCities</a>, on the 2009 rescue.</li>
+        <li>Olia Lialina and Dragan Espenschied, <a href="https://blog.geocities.institute/">One Terabyte of Kilobyte Age</a> (2010 onwards).</li>
+        <li>Olia Lialina (2005) <a href="http://art.teleportacia.org/observation/vernacular/">A Vernacular Web</a>.</li>
+        <li>Tim Berners-Lee (1998) <a href="https://www.w3.org/Provider/Style/URI">Cool URIs don't change</a>.</li>
+      </ul>
+      <p class="ink-hint">These links worked in December 2026.</p>
+    </section>
+
+  </main>
+
+  <div class="status-bar" aria-hidden="true">Done</div>
+
+</body>
+</html>

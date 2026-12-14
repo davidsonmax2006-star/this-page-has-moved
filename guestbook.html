@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sign my guestbook!! ~ marigold's homepage</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/homepage.css">
+</head>
+
+<!--
+  guestbook.html
+  Twelve years of a guestbook, oldest first: friends, then strangers, then
+  spam, then silence. Entries are numbered by a CSS counter (homepage.css,
+  section 13). The spam is folded into a <details> element, so the reader
+  chooses whether to look at it.
+
+  The form still looks like it works. It sends a GET request to gone.html,
+  so whatever the visitor writes ends up in the address bar and nowhere else.
+  No data is stored or sent to anyone.
+-->
+
+<body class="marigold">
+
+  <p class="cached">This is a copy of <b>http://freehomes.net/cgi-bin/guestbook.pl?id=4040</b>, saved on 25 Oct 2009. The original page no longer exists. <a href="archive.html">About this copy</a></p>
+
+  <div class="frame">
+
+    <header>
+      <p class="site-title site-title--small">~*~ marigold's homepage ~*~</p>
+      <div class="construction"><span>sorry!! this page is always under construction</span></div>
+    </header>
+
+    <div class="columns">
+
+      <nav class="nav panel ghosts" aria-label="marigold's pages">
+        <h2>go to...</h2>
+        <ul>
+          <li><a href="index.html" data-status="http://freehomes.net/Meadow/Petal/4040/index.html (saved)">home</a></li>
+          <li><a href="poems.html" data-status="http://freehomes.net/Meadow/Petal/4040/poems.html (text saved in 2010, some lines lost)">my poems</a></li>
+          <li><a href="cat.html" data-status="http://freehomes.net/Meadow/Petal/4040/pixel.html (text saved, all 6 photos lost)">pixel (my cat)</a></li>
+          <li><a href="links.html" data-status="http://freehomes.net/Meadow/Petal/4040/links.html (saved; most of the links in it are dead)">cool links!!</a></li>
+          <li><a href="guestbook.html" aria-current="page" data-status="http://freehomes.net/cgi-bin/guestbook.pl?id=4040 (you are here)">sign my guestbook</a></li>
+          <li><a href="webring.html" data-status="http://www.meadowring.net/ (ring of 40 homepages; 1 still online)">the meadow ring</a></li>
+          <li><a href="about.html" data-status="http://freehomes.net/Meadow/Petal/4040/about.html (saved)">about me</a></li>
+        </ul>
+        <p class="extra small">
+          <a href="source.html" data-status="view-source:http://freehomes.net/Meadow/Petal/4040/index.html">view source</a><br>
+          <a href="archive.html" data-status="The archive: every saved copy of this page, 1998 to now">the archive</a>
+        </p>
+      </nav>
+
+      <main class="content">
+
+        <section class="panel">
+          <h1>my guestbook</h1>
+          <p class="rot" style="--rot-delay: 20s">please sign it!!! tell me what you think of my page (be nice)</p>
+          <p class="archive-note">Archive note: the script that ran this guestbook, guestbook.pl, was deleted with the server in 2009. The entries survived because the page that listed them was saved as plain HTML.</p>
+        </section>
+
+        <!-- ENTRIES: counter-reset on .entries, counter-increment on .entry -->
+        <section class="panel entries" aria-label="guestbook entries">
+
+          <article class="entry rot rot--slow">
+            <p class="entry-head"><b>jess</b>, <time datetime="2001-06-19">19/06/2001</time></p>
+            <p>FIRST!!!! hi marigold ur page is so cool. sign mine!!! (i'm next door lol)</p>
+          </article>
+
+          <article class="entry rot" style="--rot-delay: 30s">
+            <p class="entry-head"><b>mulder_fan_77</b>, <time datetime="2001-06-23">23/06/2001</time></p>
+            <p>found you through the meadow ring. the modem poem is SO true. my mum does the exact same thing</p>
+          </article>
+
+          <article class="entry rot rot--fast" style="--rot-delay: 12s">
+            <p class="entry-head"><b>dan</b>, <time datetime="2001-08-02">02/08/2001</time></p>
+            <p>nice site. did you get the dial-up sounds i sent you</p>
+          </article>
+
+          <article class="entry rot" style="--rot-delay: 45s">
+            <p class="entry-head"><b>katie (age 12)</b>, <time datetime="2001-11-17">17/11/2001</time></p>
+            <p>what kind of cat is pixel?? i have a cat called biscuit</p>
+          </article>
+
+          <article class="entry rot" style="--rot-delay: 8s">
+            <p class="entry-head"><b>marigold</b>, <time datetime="2001-11-18">18/11/2001</time></p>
+            <p>katie: she is a tabby!! (i think. or just a cat.) say hi to biscuit</p>
+          </article>
+
+          <article class="entry rot rot--fast" style="--rot-delay: 35s">
+            <p class="entry-head"><b>someone</b>, <time datetime="2003-02-03">03/02/2003</time></p>
+            <p>your poems are really good. you should be a writer</p>
+          </article>
+
+          <article class="entry rot" style="--rot-delay: 55s">
+            <p class="entry-head"><b>jess</b>, <time datetime="2004-10-11">11/10/2004</time></p>
+            <p>do u still update this?? add me on msn</p>
+          </article>
+
+          <!-- SPAM: closed by default. Entries inside a closed <details> are
+               not rendered, so they are skipped by the counter. Open it and
+               every number after it changes. -->
+          <details class="spam">
+            <summary>37 more entries from 2005 to 2008, mostly advertising (show 4)</summary>
+            <article class="entry">
+              <p class="entry-head"><b>CheapWatches4U</b>, <time datetime="2005-05-12">12/05/2005</time></p>
+              <p>best replica watches cheap cheap visit our site for great deal</p>
+            </article>
+            <article class="entry">
+              <p class="entry-head"><b>online-casino-bonus</b>, <time datetime="2006-01-01">01/01/2006</time></p>
+              <p>Great site! Play free casino games now with welcome bonus</p>
+            </article>
+            <article class="entry">
+              <p class="entry-head"><b>Anonymous</b>, <time datetime="2007-09-17">17/09/2007</time></p>
+              <p>Very nice site, very informative. Thank you for the information.</p>
+            </article>
+            <article class="entry">
+              <p class="entry-head"><b>soft_licence_store</b>, <time datetime="2008-02-29">29/02/2008</time></p>
+              <p>office software licences 90% off, download today</p>
+            </article>
+          </details>
+
+          <article class="entry rot" style="--rot-delay: 3s">
+            <p class="entry-head"><b>a stranger</b>, <time datetime="2008-03-08">08/03/2008</time></p>
+            <p>i don't know who you are. i found this page by accident looking for something else. i read the poem about your cat at 3am, at 3am, and it made me cry a bit. i hope pixel is ok</p>
+          </article>
+
+          <article class="entry rot rot--slow" style="--rot-delay: 5s">
+            <p class="entry-head"><b>marigold</b>, <time datetime="2009-10-25">25/10/2009</time></p>
+            <p>they're turning everything off tomorrow. thank you for signing, all of you. even the watches guy.</p>
+          </article>
+
+        </section>
+
+        <!-- SIGN FORM: action="gone.html" method="get".
+             .nobody is hidden until the textarea stops showing its
+             placeholder, i.e. until someone types (homepage.css, section 13). -->
+        <section class="panel">
+          <h2>sign it!!</h2>
+          <form class="sign" action="gone.html" method="get">
+            <label for="gb-name">your name</label>
+            <input type="text" id="gb-name" name="name" autocomplete="nickname">
+            <label for="gb-message">your message</label>
+            <textarea id="gb-message" name="message" rows="4" placeholder="write something nice!!"></textarea>
+            <p class="nobody">This guestbook stopped accepting messages in 2009. Nobody will read what you write. You can still write it.</p>
+            <button type="submit">sign my guestbook</button>
+          </form>
+        </section>
+
+      </main>
+    </div>
+
+    <footer class="footer ghosts" style="--panel: var(--night)">
+      <div class="badges" aria-hidden="true">
+        <span class="badge badge--notepad">made with<br>notepad</span>
+        <span class="badge badge--800">best viewed<br>800 x 600</span>
+        <span class="badge badge--ring">meadow ring<br>member</span>
+        <span class="badge badge--cats">cats rule!!</span>
+      </div>
+      <p>
+        <a href="404.html" data-status="mailto:marigold@freehomes.net (550: mailbox unavailable)">email me!</a> |
+        last updated 25/10/2009 |
+        <span class="best-viewed"></span>
+      </p>
+    </footer>
+
+  </div>
+
+  <div class="status-bar" aria-hidden="true">Done</div>
+
+</body>
+</html>

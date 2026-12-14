@@ -1,0 +1,270 @@
+/* ==========================================================================
+   status.css
+   Pages where the server speaks instead of marigold: gone.html (410),
+   moved-1/2/3.html (301) and parked.html (the sold domain).
+   Loaded after base.css. (404.html carries its own styles inline; see the
+   note at the top of that file.)
+
+   1. Server pages: the browser's default look
+   2. 410 Gone: a fade that attention cannot stop
+   3. 301 Moved: the countdown to the next hop
+   4. Parked domain: the commercial web, borrowing the dead page's words
+   ========================================================================== */
+
+
+/* 1. SERVER PAGES ---------------------------------------------------------
+   An Apache error page has no design: black Times on white, an <hr>, an
+   <address> line. That plainness is the machine's voice, so these rules
+   mostly restore what base.css reset, and add a little room on phones. */
+body.server {
+  max-width: 46em;
+  margin: 8px;
+  padding: 0 8px 40px;
+  color: #000000;
+  background: #FFFFFF;
+  font: 16px/1.5 "Times New Roman", Times, serif;
+}
+
+.server h1 {
+  font-size: 2em;
+  margin: .67em 0;
+}
+
+.server .afterword {
+  margin-top: 56px;
+}
+
+.server .afterword p {
+  max-width: 60ch;
+}
+
+.server a {
+  color: #0000EE;   /* the default link blue of 1990s browsers */
+}
+
+
+/* 2. 410 GONE -------------------------------------------------------------
+   404 means nobody knows what happened; 410 means somebody chose to remove
+   the page. So unlike every other page in this work, hovering does NOT
+   pause the fade here: the decision has already been made. Everything but
+   the way back fades to a ghost over 40 seconds. */
+/* --fade (set inline) gives each block its own speed. */
+.gone .fades {
+  animation: fade-away var(--fade, 40s) linear forwards;
+}
+
+@keyframes fade-away {
+  to { opacity: .06; }
+}
+
+
+/* 3. 301 MOVED ------------------------------------------------------------
+   The meta refresh in each page's <head> forwards the browser after six
+   seconds. This bar fills over the same six seconds, so the visitor can see
+   the jump coming (and has time to use the "stop" link). */
+.countdown {
+  max-width: 320px;
+  height: 6px;
+  margin: 20px 0 8px;
+  background: #E0E0E0;
+  border: 1px solid #000000;
+}
+
+.countdown span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: #000000;
+  animation: count 6s linear forwards;
+}
+
+@keyframes count {
+  to { width: 100%; }
+}
+
+/* The scrap of the old page that each hop still carries. */
+.fragment {
+  max-width: 34em;
+  margin: 24px 0;
+  padding: 12px 16px;
+  font: 15px/1.5 "Comic Sans MS", "Comic Sans", "Chalkboard SE", cursive;
+  color: #99FFCC;
+  background: #000000;
+  border: 2px inset var(--chrome);
+}
+
+
+/* 4. PARKED DOMAIN --------------------------------------------------------
+   The commercial web as a ghoul: a clean, generic template that lists
+   "related searches" built from what the address used to hold. Its tidy
+   grey look is deliberately the opposite of marigold's purple and Comic
+   Sans. None of the links lead anywhere; they only change the #fragment,
+   and :target shows a reply on the same page. */
+body.parked {
+  color: #333333;
+  background: #EEEEEE;
+  font: 16px/1.5 Arial, Helvetica, sans-serif;
+}
+
+.parked-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #DDDDDD;
+}
+
+.parked-top b {
+  font-size: 18px;
+  color: #222222;
+}
+
+.parked-buy {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  font-weight: bold;
+  color: #FFFFFF;
+  text-decoration: none;
+  background: #E8590C;
+  border-radius: 4px;
+}
+
+.parked-main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.parked-main h1 {
+  margin: 0 0 24px;
+  font-size: clamp(32px, 7vw, 48px);
+  font-weight: normal;
+  line-height: 1.05;
+  color: #222222;
+}
+
+.parked-search {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 28px;
+}
+
+.parked-search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  font: 16px Arial, Helvetica, sans-serif;
+  border: 1px solid #BBBBBB;
+  border-radius: 4px;
+}
+
+.parked-search button {
+  min-height: 44px;
+  padding: 8px 18px;
+  font: bold 16px Arial, Helvetica, sans-serif;
+  color: #FFFFFF;
+  background: #0033CC;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.parked-main h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: normal;
+  color: #666666;
+}
+
+.parked-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: #FFFFFF;
+  border: 1px solid #DDDDDD;
+  border-radius: 4px;
+}
+
+.parked-links li + li {
+  border-top: 1px solid #EEEEEE;
+}
+
+.parked-links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 48px;
+  padding: 10px 16px;
+  font-size: 18px;
+  color: #0033CC;
+  text-decoration: none;
+}
+
+.parked-links a::after {
+  content: "\203A";   /* a single right-pointing angle quote, as a chevron */
+  font-size: 22px;
+  color: #999999;
+}
+
+.parked-links a:hover,
+.parked-links a:focus-visible {
+  text-decoration: underline;
+  background: #F5F8FF;
+}
+
+/* Replies to the "related searches": hidden until their id is the
+   #fragment in the address bar, which is what clicking the link does. */
+.parked-reply {
+  display: none;
+  margin: 20px 0 0;
+  padding: 14px 16px;
+  background: #FFFFFF;
+  border: 1px solid #DDDDDD;
+  border-left: 4px solid #E8590C;
+}
+
+.parked-reply:target {
+  display: block;
+}
+
+.parked-foot {
+  padding: 20px;
+  font-size: 13px;
+  text-align: center;
+  color: #777777;
+}
+
+.parked-foot a {
+  color: #777777;
+}
+
+/* The archive's caption at the bottom, in marigold's colour: the only
+   sign on this page that a person was ever here. */
+.parked .archive-note {
+  max-width: 640px;
+  margin: 0 auto 20px;
+  padding: 10px 14px;
+  font: 13px/1.5 Arial, Helvetica, sans-serif;
+  color: #000000;
+  background: var(--marigold);
+}
+
+
+/* REDUCED MOTION: no fading and no moving bar; the pages are shown in
+   their middle state instead. */
+@media (prefers-reduced-motion: reduce) {
+  .gone .fades {
+    animation: none;
+    opacity: .45;
+  }
+
+  .countdown {
+    display: none;
+  }
+}

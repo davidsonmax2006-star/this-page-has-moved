@@ -1,0 +1,481 @@
+/* ==========================================================================
+   archive.css
+   The archive's voice: archive.html (the timeline of saved copies and the
+   statement about the work) and source.html (the annotated source code).
+   Loaded after base.css.
+
+   The archive is set in Georgia and Verdana. Both were drawn by Matthew
+   Carter for Microsoft's "Core fonts for the Web" in 1996, so they were on
+   marigold's computer too. They are among the few parts of 1998's web that
+   are still installed almost everywhere: the archive speaks in the fonts
+   that survived.
+
+   1. Page and header
+   2. Timeline: radio buttons as year tabs
+   3. Captures and their thumbnails
+   4. Invisible ink (the 2026 message)
+   5. Statement and sources
+   6. source.html: the annotated listing
+   7. Small screens
+   ========================================================================== */
+
+
+/* 1. PAGE AND HEADER ------------------------------------------------------ */
+body.archive {
+  color: #000000;
+  background: #FFFFFF;
+  font: 17px/1.6 Georgia, "Times New Roman", serif;
+}
+
+.arch-top {
+  padding: 12px 20px;
+  font: 14px/1.5 Verdana, Tahoma, sans-serif;
+  border-bottom: 1px solid #000000;
+}
+
+.arch-top a,
+.arch a {
+  color: #0000CC;
+}
+
+.arch {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+.arch h1 {
+  max-width: 18em;
+  margin: 0 0 12px;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: normal;
+  line-height: 1.05;
+}
+
+.arch h2 {
+  margin: 56px 0 12px;
+  font-size: 30px;
+  font-weight: normal;
+  line-height: 1.15;
+}
+
+.arch h3 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: normal;
+  line-height: 1.2;
+}
+
+.arch p,
+.arch li {
+  max-width: 66ch;
+}
+
+.lede {
+  font-size: 19px;
+}
+
+
+/* 2. TIMELINE -------------------------------------------------------------
+   One radio button per year, all with name="year", so only one can be
+   checked. The buttons are visually hidden (but still reachable with Tab
+   and the arrow keys); their <label>s are what you see and click.
+   Because the radios come before .years and .captures in the HTML, the
+   general sibling combinator (~) can style the matching label and show
+   the matching capture. CSS has no loops, so each year needs its own
+   selector in the three lists below. */
+.years {
+  display: flex;
+  gap: 0;
+  margin: 28px 0 0;
+  overflow-x: auto;
+  border-top: 2px solid #000000;
+}
+
+.years label {
+  flex: 1 0 auto;
+  min-width: 84px;
+  padding: 10px 10px 12px;
+  font: 13px/1.4 Verdana, Tahoma, sans-serif;
+  text-align: left;
+  cursor: pointer;
+  border-left: 1px solid #000000;
+}
+
+.years label:last-child {
+  border-right: 1px solid #000000;
+}
+
+.years b {
+  display: block;
+  font: 22px/1.2 Georgia, "Times New Roman", serif;
+}
+
+.years label:hover {
+  background: #FFF5CC;
+}
+
+/* the chosen year is filled with marigold's colour */
+#y1998:checked ~ .years [for="y1998"],
+#y2001:checked ~ .years [for="y2001"],
+#y2004:checked ~ .years [for="y2004"],
+#y2006:checked ~ .years [for="y2006"],
+#y2009:checked ~ .years [for="y2009"],
+#y2010:checked ~ .years [for="y2010"],
+#y2014:checked ~ .years [for="y2014"],
+#y2019:checked ~ .years [for="y2019"],
+#y2026:checked ~ .years [for="y2026"] {
+  background: var(--marigold);
+}
+
+/* keyboard focus sits on the hidden radio, so draw it on its label */
+#y1998:focus-visible ~ .years [for="y1998"],
+#y2001:focus-visible ~ .years [for="y2001"],
+#y2004:focus-visible ~ .years [for="y2004"],
+#y2006:focus-visible ~ .years [for="y2006"],
+#y2009:focus-visible ~ .years [for="y2009"],
+#y2010:focus-visible ~ .years [for="y2010"],
+#y2014:focus-visible ~ .years [for="y2014"],
+#y2019:focus-visible ~ .years [for="y2019"],
+#y2026:focus-visible ~ .years [for="y2026"] {
+  outline: 3px solid #000000;
+  outline-offset: -3px;
+}
+
+/* every capture is hidden except the one for the checked year */
+.capture {
+  display: none;
+}
+
+#y1998:checked ~ .captures #c1998,
+#y2001:checked ~ .captures #c2001,
+#y2004:checked ~ .captures #c2004,
+#y2006:checked ~ .captures #c2006,
+#y2009:checked ~ .captures #c2009,
+#y2010:checked ~ .captures #c2010,
+#y2014:checked ~ .captures #c2014,
+#y2019:checked ~ .captures #c2019,
+#y2026:checked ~ .captures #c2026 {
+  display: grid;
+}
+
+
+/* 3. CAPTURES AND THUMBNAILS ---------------------------------------------- */
+.captures {
+  min-height: 280px;
+  padding: 28px 0 0;
+  border-top: 1px solid #000000;
+}
+
+.capture {
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.code {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 1px 8px;
+  font: 14px/1.5 "Courier New", Courier, monospace;
+  border: 1px solid #000000;
+}
+
+/* The thumbnail is a tiny drawing of the homepage made from empty <i>
+   elements, each absolutely positioned by percentages so the drawing scales
+   with its box. Each year's class changes a few parts. */
+.thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--night);
+  background-image:
+    radial-gradient(circle 1px at 8px 10px, #FFFFFF 98%, transparent),
+    radial-gradient(circle 1px at 30px 34px, var(--marigold) 98%, transparent);
+  background-size: 40px 40px;
+  border: 1px solid #000000;
+}
+
+.thumb i {
+  position: absolute;
+  display: block;
+}
+
+.t-title { left: 18%; right: 18%; top: 6%;  height: 8%;  background: var(--marigold); }
+.t-tape  { left: 6%;  right: 6%;  top: 18%; height: 6%;
+           background: repeating-linear-gradient(-45deg, var(--marigold) 0 4px, #000000 4px 8px); }
+.t-nav   { left: 6%;  top: 29%; width: 22%; height: 46%; background: var(--paper); border: 2px solid var(--marigold); }
+.t-main  { left: 32%; right: 6%;  top: 29%; height: 64%; border: 2px solid var(--marigold);
+           background: repeating-linear-gradient(var(--paper) 0 7px, #CCCC99 7px 8px); }
+.t-cat   { left: 37%; top: 34%; width: 18%; height: 24%; background: var(--orange); border: 2px solid #000000; }
+.t-extra { display: none; }
+
+/* 2001 and 2004: the footer fills up with badges */
+.thumb--busy .t-extra {
+  display: block;
+  left: 6%;
+  top: 80%;
+  width: 22%;
+  height: 8%;
+  background: linear-gradient(90deg, #FFFFFF 0 30%, transparent 30% 35%, var(--orange) 35% 65%, transparent 65% 70%, #FFFF00 70%);
+}
+
+/* 2006: a sign pointing somewhere else */
+.thumb--sign .t-extra {
+  display: block;
+  left: 28%;
+  right: 10%;
+  top: 46%;
+  height: 16%;
+  background: #003399;
+  border: 2px solid #FFFFFF;
+  transform: rotate(-4deg);
+}
+
+/* 2009: the closing notice covers the page */
+.thumb--notice .t-extra {
+  display: block;
+  left: 14%;
+  right: 14%;
+  top: 30%;
+  height: 40%;
+  background: #FFFFFF;
+  border: 3px solid #CC0000;
+}
+
+/* 2010: rescued. stars.gif is gone, so the ground is white and the pale
+   panels nearly vanish; the cat is an empty broken-image box. */
+.thumb--rescued {
+  background: #FFFFFF;
+}
+
+.thumb--rescued .t-title { background: #FFFFCC; }
+.thumb--rescued .t-tape  { background: #F0F0F0; border: 1px dashed #999999; }
+.thumb--rescued .t-nav,
+.thumb--rescued .t-main  { border-color: #F0F0F0; }
+.thumb--rescued .t-cat   { background: #FFFFFF; border: 1px dashed #999999; }
+
+/* 2014: parked. Same address, a different page entirely. */
+.thumb--parked {
+  background: #EEEEEE;
+}
+
+.thumb--parked .t-title { left: 0; right: 0; top: 0; height: 14%; background: #FFFFFF; }
+.thumb--parked .t-tape  { left: auto; right: 4%; top: 3%; width: 22%; height: 8%; background: #E8590C; }
+.thumb--parked .t-nav,
+.thumb--parked .t-cat   { display: none; }
+.thumb--parked .t-main  { left: 14%; right: 14%; top: 30%; height: 56%; border: 1px solid #DDDDDD;
+                          background: repeating-linear-gradient(#FFFFFF 0 12px, #0033CC 12px 14px, #FFFFFF 14px 20px); }
+
+/* 2019: a profile on a platform, its songs greyed out */
+.thumb--profile {
+  background: #E5ECF5;
+}
+
+.thumb--profile .t-title { left: 0; right: 0; top: 0; height: 12%; background: #003399; }
+.thumb--profile .t-tape  { display: none; }
+.thumb--profile .t-nav   { left: 6%; top: 20%; width: 26%; height: 30%; background: #CCCCCC; border: 0; }
+.thumb--profile .t-cat   { display: none; }
+.thumb--profile .t-main  { left: 38%; right: 6%; top: 20%; height: 70%; border: 1px solid #99AACC;
+                           background: repeating-linear-gradient(#FFFFFF 0 10px, #BBBBBB 10px 13px, #FFFFFF 13px 18px); }
+
+/* 2026: nothing left to draw */
+.thumb--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+}
+
+.thumb--empty i {
+  display: none;
+}
+
+.thumb--empty::after {
+  content: "no capture";
+  font: 13px/1.4 Verdana, Tahoma, sans-serif;
+  color: #999999;
+}
+
+
+/* 4. INVISIBLE INK --------------------------------------------------------
+   The 2026 message is printed in white on white. Selecting it (drag across
+   it, or Ctrl+A / Cmd+A) paints it with ::selection; focusing it with Tab,
+   or tapping it on a phone, shows it too. Screen readers read it straight
+   away. Hiding text in the page's own background colour was a 1990s trick
+   for stuffing keywords where search engines could see them and people
+   could not. Here it hides a message where only an attentive reader finds it. */
+.ink-hint {
+  font: 13px/1.5 Verdana, Tahoma, sans-serif;
+  color: #555555;
+}
+
+.invisible-ink {
+  max-width: 60ch;
+  margin: 12px 0 0;
+  padding: 16px 20px;
+  color: #FFFFFF;
+  border: 1px dashed #BBBBBB;
+}
+
+.invisible-ink p {
+  margin: 0 0 12px;
+}
+
+.invisible-ink::selection,
+.invisible-ink ::selection {
+  color: #000000;
+  background: var(--marigold);
+}
+
+.invisible-ink:focus {
+  color: #000000;
+  background: #FFF5CC;
+  outline: 3px solid #000000;
+}
+
+
+/* 5. STATEMENT AND SOURCES ------------------------------------------------ */
+.statement ul {
+  padding-left: 22px;
+}
+
+.statement li {
+  margin: 0 0 10px;
+}
+
+.sources {
+  font-size: 15px;
+}
+
+
+/* 6. SOURCE.HTML: THE ANNOTATED LISTING -----------------------------------
+   Each line of marigold's HTML is one <li> with an id (L1, L2...). A CSS
+   counter prints the line numbers. Lines that ask for something that no
+   longer exists get class="dead": their line number turns red and the dead
+   address gets a wavy red underline, like a spelling mistake. The note
+   column explains each one. Links like href="#L8" jump to a line, and
+   :target highlights it. */
+body.source {
+  color: #000000;
+  background: #FFFFFF;
+  font: 16px/1.5 Georgia, "Times New Roman", serif;
+}
+
+.address-bar {
+  margin: 0;
+  padding: 8px 14px;
+  overflow-x: auto;
+  white-space: nowrap;
+  font: 14px/1.5 Verdana, Tahoma, sans-serif;
+  background: var(--chrome);
+  border-bottom: 2px solid var(--chrome-dark);
+}
+
+.address-bar span {
+  display: inline-block;
+  padding: 2px 8px;
+  background: #FFFFFF;
+  border: 2px inset var(--chrome);
+}
+
+.listing-wrap {
+  overflow-x: auto;
+  border: 1px solid #000000;
+}
+
+.listing {
+  display: grid;
+  grid-template-columns: 3.5em minmax(0, 1fr) minmax(14em, 19em);
+  column-gap: 14px;
+  margin: 0;
+  padding: 8px 0;
+  list-style: none;
+  counter-reset: line;
+  font: 14px/1.7 "Courier New", Courier, monospace;
+}
+
+/* subgrid: every line shares the listing's three columns, so the line
+   numbers, the code and the notes line up all the way down. */
+.listing li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+  max-width: none;
+  padding: 0 12px 0 0;
+  counter-increment: line;
+}
+
+.listing li::before {
+  content: counter(line);
+  text-align: right;
+  color: #999999;
+}
+
+/* pre-wrap keeps marigold's spacing (the cat drawing needs it) but lets
+   long lines wrap instead of pushing the notes off the screen. */
+.listing code {
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.listing .com {
+  color: #336633;
+  font-style: italic;
+}
+
+.listing .dead::before {
+  color: #CC0000;
+  font-weight: bold;
+}
+
+.listing mark {
+  color: inherit;
+  background: none;
+  text-decoration: underline wavy #CC0000;
+  text-underline-offset: 3px;
+}
+
+.why {
+  font: 13px/1.45 Verdana, Tahoma, sans-serif;
+  color: #CC0000;
+}
+
+.why--info {
+  color: #555555;
+}
+
+.listing li:target {
+  background: var(--marigold);
+}
+
+.dead-list {
+  columns: 2 18em;
+  padding-left: 22px;
+}
+
+
+/* 7. SMALL SCREENS -------------------------------------------------------- */
+@media (max-width: 700px) {
+  .capture {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .thumb {
+    max-width: 320px;
+  }
+
+  /* the note drops under its line instead of sitting beside it */
+  .listing {
+    grid-template-columns: 2.5em minmax(0, 1fr);
+    column-gap: 10px;
+  }
+
+  .why {
+    grid-column: 2;
+    padding-bottom: 8px;
+  }
+}

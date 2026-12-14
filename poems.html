@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>my poems ~ marigold's homepage</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/homepage.css">
+</head>
+
+<!--
+  poems.html
+  Four poems by marigold, 1998 to 2009, saved as text by the archive in 2010.
+  Two kinds of damage are written straight into the HTML:
+    lost lines   shown as tofu boxes (the glyph a browser draws when it has
+                 nothing to show), with "line lost" for screen readers
+    mojibake     apostrophes saved in the wrong text encoding. A curly ’
+                 is three bytes in UTF-8; read as Windows-1252, those bytes
+                 come out as â€™, so the damage is typed in letter for letter.
+  Each poem has a "keep a copy" checkbox (homepage.css, section 10).
+-->
+
+<body class="marigold">
+
+  <p class="cached">This is a copy of <b>http://freehomes.net/Meadow/Petal/4040/poems.html</b>, saved on 25 Oct 2009. The original page no longer exists. <a href="archive.html">About this copy</a></p>
+
+  <div class="frame">
+
+    <header>
+      <p class="site-title site-title--small">~*~ marigold's homepage ~*~</p>
+      <div class="construction"><span>sorry!! this page is always under construction</span></div>
+    </header>
+
+    <div class="columns">
+
+      <nav class="nav panel ghosts" aria-label="marigold's pages">
+        <h2>go to...</h2>
+        <ul>
+          <li><a href="index.html" data-status="http://freehomes.net/Meadow/Petal/4040/index.html (saved)">home</a></li>
+          <li><a href="poems.html" aria-current="page" data-status="http://freehomes.net/Meadow/Petal/4040/poems.html (you are here)">my poems</a></li>
+          <li><a href="cat.html" data-status="http://freehomes.net/Meadow/Petal/4040/pixel.html (text saved, all 6 photos lost)">pixel (my cat)</a></li>
+          <li><a href="links.html" data-status="http://freehomes.net/Meadow/Petal/4040/links.html (saved; most of the links in it are dead)">cool links!!</a></li>
+          <li><a href="guestbook.html" data-status="http://freehomes.net/cgi-bin/guestbook.pl?id=4040 (script deleted in 2009, entries saved as text)">sign my guestbook</a></li>
+          <li><a href="webring.html" data-status="http://www.meadowring.net/ (ring of 40 homepages; 1 still online)">the meadow ring</a></li>
+          <li><a href="about.html" data-status="http://freehomes.net/Meadow/Petal/4040/about.html (saved)">about me</a></li>
+        </ul>
+        <p class="extra small">
+          <a href="source.html" data-status="view-source:http://freehomes.net/Meadow/Petal/4040/index.html">view source</a><br>
+          <a href="archive.html" data-status="The archive: every saved copy of this page, 1998 to now">the archive</a>
+        </p>
+      </nav>
+
+      <!-- counter-reset: kept is set on .poems (homepage.css), so the count
+           at the bottom adds up every ticked "keep a copy" box above it. -->
+      <main class="content poems">
+
+        <section class="panel">
+          <h1>my poems</h1>
+          <p class="rot" style="--rot-delay: 30s">i write these at night when i'm meant to be asleep. please don't copy them without asking!!! (c) marigold</p>
+          <p class="archive-note">Archive note: these poems were saved as plain text in 2010. Some lines were lost. Others were saved in the wrong character encoding, which is why the apostrophes turn into â€™. Tick "keep a copy" to stop a poem decaying. The copy keeps it exactly as it is, gaps included.</p>
+        </section>
+
+        <!-- POEM 1. The input comes before .poem-body so that
+             ".keep-box:checked ~ .poem-body" can reach it: CSS can only
+             select siblings that come after an element. -->
+        <article class="poem">
+          <h2>the modem song</h2>
+          <p class="poem-date">written 12/03/1998</p>
+          <input type="checkbox" id="keep-1" class="keep-box">
+          <label for="keep-1" class="keep-label">keep a copy</label>
+          <p class="poem-body rot" style="--rot-delay: 4s">every night at ten
+            the phone line sings for me
+            a song made of static
+            and something like a door
+            opening very far away
+            <span class="lost"><span aria-hidden="true">▯▯▯▯▯▯▯▯▯▯▯▯▯</span><span class="sr-only">(line lost)</span></span>
+            mum shouts GET OFF THE INTERNET
+            i need to use the phone
+            but i donâ€™t want to log off
+            i am already
+            everywhere</p>
+        </article>
+
+        <!-- POEM 2 -->
+        <article class="poem">
+          <h2>pixel at 3am</h2>
+          <p class="poem-date">written 02/11/1999</p>
+          <input type="checkbox" id="keep-2" class="keep-box">
+          <label for="keep-2" class="keep-label">keep a copy</label>
+          <p class="poem-body rot rot--fast" style="--rot-delay: 15s">she sleeps on the monitor
+            because it is the warmest place
+            in the house
+            her tail hangs down the screen
+            like a scroll bar
+            i scroll her
+            she doesnâ€™t like that
+            <span class="lost"><span aria-hidden="true">▯▯▯▯▯▯▯▯▯▯</span><span class="sr-only">(line lost)</span></span>
+            we are both awake
+            in the blue light</p>
+        </article>
+
+        <!-- POEM 3 -->
+        <article class="poem">
+          <h2>ctrl+z</h2>
+          <p class="poem-date">written 02/09/2004</p>
+          <input type="checkbox" id="keep-3" class="keep-box">
+          <label for="keep-3" class="keep-label">keep a copy</label>
+          <p class="poem-body rot" style="--rot-delay: 45s">if life had ctrl+z
+            iâ€™d undo tuesday
+            iâ€™d undo what i said to jess
+            <span class="lost"><span aria-hidden="true">▯▯▯▯▯▯▯▯▯▯▯▯▯▯▯▯</span><span class="sr-only">(line lost)</span></span>
+            iâ€™d undo
+            <span class="lost"><span aria-hidden="true">▯▯▯▯▯▯</span><span class="sr-only">(line lost)</span></span>
+            but then i suppose
+            iâ€™d undo
+            this</p>
+        </article>
+
+        <!-- POEM 4: the last thing marigold wrote here -->
+        <article class="poem">
+          <h2>if you are reading this</h2>
+          <p class="poem-date">written 24/10/2009</p>
+          <input type="checkbox" id="keep-4" class="keep-box">
+          <label for="keep-4" class="keep-label">keep a copy</label>
+          <p class="poem-body rot rot--slow">if you are reading this
+            the page is still here
+            if you are not reading this
+            the page is still here
+            for one more day
+            <span class="lost"><span aria-hidden="true">▯▯▯▯▯▯▯▯▯▯▯▯▯▯</span><span class="sr-only">(line lost)</span></span>
+            nobody tells you
+            that the places you make
+            can be switched off
+            by people who never visited them</p>
+        </article>
+
+        <!-- The number is generated by CSS: .kept-count::before shows
+             counter(kept). Nothing is stored; reloading resets it to 0. -->
+        <p class="panel small">You have kept <span class="kept-count"></span> of 4 poems. Your copies last as long as this tab stays open.</p>
+
+      </main>
+    </div>
+
+    <footer class="footer ghosts" style="--panel: var(--night)">
+      <div class="badges" aria-hidden="true">
+        <span class="badge badge--notepad">made with<br>notepad</span>
+        <span class="badge badge--800">best viewed<br>800 x 600</span>
+        <span class="badge badge--ring">meadow ring<br>member</span>
+        <span class="badge badge--cats">cats rule!!</span>
+      </div>
+      <p>
+        <a href="404.html" data-status="mailto:marigold@freehomes.net (550: mailbox unavailable)">email me!</a> |
+        last updated 25/10/2009 |
+        <span class="best-viewed"></span>
+      </p>
+    </footer>
+
+  </div>
+
+  <div class="status-bar" aria-hidden="true">Done</div>
+
+</body>
+</html>

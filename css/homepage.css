@@ -1,0 +1,906 @@
+/* ==========================================================================
+   homepage.css
+   The look of marigold's homepage: index, poems, cat, links, guestbook,
+   webring and about. Loaded after base.css.
+
+    1. Page ground: the tiled star background
+    2. Cached-copy banner (the archive's voice, not marigold's)
+    3. Frame and two-column layout
+    4. Title, construction stripe, marquee, blink
+    5. Panels and type
+    6. Navigation
+    7. Pixel the cat (box-shadow pixel art)
+    8. Updates log and hit counter
+    9. Footer and 88x31 badges
+   10. Page: poems
+   11. Page: pixel (broken images)
+   12. Page: links
+   13. Page: guestbook
+   14. Page: webring
+   15. Page: about
+   16. Loading screen (index only)
+   17. Small screens and reduced motion
+   ========================================================================== */
+
+
+/* 1. PAGE GROUND ----------------------------------------------------------
+   The original background, stars.gif, no longer exists (see source.html), so
+   the tile is rebuilt from radial gradients. Each gradient draws one star.
+   background-size turns the set into a 160x120 tile that repeats with visible
+   seams, the way a small tiled GIF did. */
+body.marigold {
+  color: var(--ink);
+  background-color: var(--night);
+  background-image:
+    radial-gradient(circle 1px at 12px 18px, #FFFFFF 98%, transparent),
+    radial-gradient(circle 1.5px at 58px 70px, var(--marigold) 98%, transparent),
+    radial-gradient(circle 1px at 96px 26px, var(--paper) 98%, transparent),
+    radial-gradient(circle 2px at 131px 96px, #FFFFFF 98%, transparent),
+    radial-gradient(circle 1px at 30px 104px, #99FFCC 98%, transparent),
+    radial-gradient(circle 1px at 146px 48px, #FFFFFF 98%, transparent);
+  background-size: 160px 120px;
+  font: 17px/1.55 "Times New Roman", Times, serif;
+}
+
+
+/* 2. CACHED-COPY BANNER ---------------------------------------------------
+   Every one of marigold's pages opens with this strip. It is written in the
+   plain, sans-serif voice of a search engine cache, so the visitor knows from
+   the first second that they are looking at a copy of something dead. */
+.cached {
+  margin: 0;
+  padding: 8px 16px;
+  font: 13px/1.5 Arial, Helvetica, sans-serif;
+  color: #000000;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--chrome-dark);
+}
+
+.cached a {
+  color: #0000CC;
+}
+
+
+/* 3. FRAME AND LAYOUT -----------------------------------------------------
+   Marigold built the original with a two-column <table>, the usual way to
+   lay out a page in 1998. CSS grid does the same job here without pretending
+   that the navigation is tabular data. 780px echoes the 800x600 screens
+   these pages were made for. */
+.frame {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 188px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.content {
+  display: grid;
+  gap: 16px;
+}
+
+
+/* 4. TITLE, CONSTRUCTION STRIPE, MARQUEE, BLINK -------------------------- */
+.site-title {
+  margin: 10px 0 4px;
+  font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Comic Neue", cursive;
+  font-size: clamp(32px, 7vw, 52px);
+  font-weight: bold;
+  line-height: 1.05;
+  text-align: center;
+  color: var(--marigold);
+  text-shadow: 3px 3px 0 #CC0099;
+}
+
+/* On the inner pages the site name is a <p>, because each page has its own
+   <h1>; it is set smaller so the page's own heading leads. */
+.site-title--small {
+  margin-bottom: 14px;
+  font-size: clamp(26px, 5vw, 36px);
+}
+
+.tagline {
+  margin: 0 0 14px;
+  text-align: center;
+  font-style: italic;
+  color: var(--paper);
+}
+
+/* Yellow and black hazard tape. The stripes repeat every 28px along the
+   -45deg line, which is 39.6px horizontally (28 x the square root of 2).
+   Moving the background by exactly that much makes a seamless loop. */
+.construction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  margin: 0 0 12px;
+  border: 2px solid #000000;
+  background: repeating-linear-gradient(-45deg, var(--marigold) 0 14px, #000000 14px 28px);
+  background-size: 39.6px 39.6px;
+  animation: stripes 1.4s linear infinite;
+}
+
+.construction span {
+  padding: 2px 10px;
+  font: bold 14px/1.3 Verdana, Tahoma, sans-serif;
+  background: var(--marigold);
+  border: 2px solid #000000;
+}
+
+@keyframes stripes {
+  to { background-position: 39.6px 0; }
+}
+
+/* <marquee> was never valid HTML and the standard now lists it as obsolete,
+   so the scrolling text is rebuilt in CSS. padding-left: 100% starts the text just
+   off the right edge; translateX(-100%) slides it until it leaves the left. */
+.marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  margin: 0 0 16px;
+  padding: 6px 0;
+  color: #99FFCC;
+  background: #000000;
+  border: 2px inset var(--chrome);
+  font: bold 16px/1.4 "Courier New", Courier, monospace;
+}
+
+.marquee p {
+  display: inline-block;
+  margin: 0;
+  padding-left: 100%;
+  animation: marquee 26s linear infinite;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-100%); }
+}
+
+/* The <blink> tag, rebuilt: hidden for half of every cycle. steps(1) makes
+   the change instant instead of a fade. */
+.blink {
+  animation: blink 1.1s steps(1, end) infinite;
+}
+
+@keyframes blink {
+  50% { visibility: hidden; }
+}
+
+
+/* 5. PANELS AND TYPE ------------------------------------------------------
+   Each panel declares --panel. Ghost links (base.css) read it to know which
+   colour makes them invisible. */
+.panel {
+  --panel: var(--paper);
+  padding: 14px 18px;
+  background: var(--panel);
+  border: 4px ridge var(--marigold);
+}
+
+.panel h1,
+.panel h2,
+.panel h3,
+.poem h2 {
+  margin: 0 0 8px;
+  font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Comic Neue", cursive;
+  line-height: 1.1;
+  color: var(--rust);
+}
+
+.panel h1 { font-size: 36px; }
+.panel h2,
+.poem h2  { font-size: 28px; }
+.panel h3 { font-size: 21px; }
+
+.panel p {
+  max-width: 62ch;
+  margin: 0 0 12px;
+}
+
+.panel a {
+  color: var(--link);
+}
+
+.small {
+  font: 13px/1.5 Verdana, Tahoma, sans-serif;
+}
+
+
+/* 6. NAVIGATION -----------------------------------------------------------
+   The navigation panel carries class="ghosts", so every page you have
+   visited vanishes from it. If you arrived by clicking, the link to the page
+   you are on has already gone. */
+.nav h2 {
+  font-size: 20px;
+}
+
+.nav ul {
+  margin: 0;
+  padding-left: 20px;
+  list-style: square;
+}
+
+.nav li {
+  margin: 6px 0;
+}
+
+.nav a {
+  font: 15px/1.5 Verdana, Tahoma, sans-serif;
+}
+
+.nav a[aria-current="page"] {
+  font-weight: bold;
+}
+
+.nav .extra {
+  margin: 16px 0 0;
+  padding-top: 10px;
+  border-top: 2px dotted var(--rust);
+}
+
+
+/* 7. PIXEL THE CAT --------------------------------------------------------
+   pixel.gif is gone, so the cat is redrawn with one element and box-shadow.
+   The element is 1em square; every shadow is a copy of it moved x em right
+   and y em down, painted in one colour. That makes each shadow one pixel of
+   the drawing, and font-size sets the size of the whole cat.
+
+   The grid I drew first (K outline, O orange, D stripe, C cream, P pink,
+   G green eye):
+
+     ..K.........K.....
+     .KPK.......KPK....
+     .KOOK.....KOOK....
+     .KOOOKKKKKOOOK....
+     KOOOODOOODOOOOK...
+     KOOOOOOOOOOOOOK...
+     KOOGGOOOOOGGOOK...
+     KOOGKOOOOOGKOOK...
+     KCCOOOOPOOOOCCK...
+     .KCCCCKCKCCCCK....
+     ..KKCCCCCCCKK..KK.
+     ..KOOCCCCCOOK.KDOK
+     .KODOCCCCCODOK.KOK
+     .KOOOOCCCOOOOK.KOK
+     KODOOOCCCOOODOK.KOK
+     KOOOOOOCOOOOOOK.KOK
+     KOOOKCCKCCKOOOKKOK.
+     .KKKKKKKKKKKKKKKK..
+                                                                           */
+.cat-frame {
+  position: relative;
+  flex: none;
+  width: 19em;
+  height: 18em;
+  font-size: 10px;  /* one cat pixel = 10 screen pixels */
+}
+
+.pixel-cat {
+  --k: #000000;
+  --o: #FF9900;
+  --d: #CC6600;
+  --c: #FFFFCC;
+  --p: #FF99CC;
+  --g: #66CC00;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1em;
+  height: 1em;
+  box-shadow:
+    /* row  0 */ 2em 0em var(--k), 12em 0em var(--k),
+    /* row  1 */ 1em 1em var(--k), 2em 1em var(--p), 3em 1em var(--k), 11em 1em var(--k), 12em 1em var(--p), 13em 1em var(--k),
+    /* row  2 */ 1em 2em var(--k), 2em 2em var(--o), 3em 2em var(--o), 4em 2em var(--k), 10em 2em var(--k), 11em 2em var(--o), 12em 2em var(--o), 13em 2em var(--k),
+    /* row  3 */ 1em 3em var(--k), 2em 3em var(--o), 3em 3em var(--o), 4em 3em var(--o), 5em 3em var(--k), 6em 3em var(--k), 7em 3em var(--k), 8em 3em var(--k), 9em 3em var(--k), 10em 3em var(--o), 11em 3em var(--o), 12em 3em var(--o), 13em 3em var(--k),
+    /* row  4 */ 0em 4em var(--k), 1em 4em var(--o), 2em 4em var(--o), 3em 4em var(--o), 4em 4em var(--o), 5em 4em var(--d), 6em 4em var(--o), 7em 4em var(--o), 8em 4em var(--o), 9em 4em var(--d), 10em 4em var(--o), 11em 4em var(--o), 12em 4em var(--o), 13em 4em var(--o), 14em 4em var(--k),
+    /* row  5 */ 0em 5em var(--k), 1em 5em var(--o), 2em 5em var(--o), 3em 5em var(--o), 4em 5em var(--o), 5em 5em var(--o), 6em 5em var(--o), 7em 5em var(--o), 8em 5em var(--o), 9em 5em var(--o), 10em 5em var(--o), 11em 5em var(--o), 12em 5em var(--o), 13em 5em var(--o), 14em 5em var(--k),
+    /* row  6 */ 0em 6em var(--k), 1em 6em var(--o), 2em 6em var(--o), 3em 6em var(--g), 4em 6em var(--g), 5em 6em var(--o), 6em 6em var(--o), 7em 6em var(--o), 8em 6em var(--o), 9em 6em var(--o), 10em 6em var(--g), 11em 6em var(--g), 12em 6em var(--o), 13em 6em var(--o), 14em 6em var(--k),
+    /* row  7 */ 0em 7em var(--k), 1em 7em var(--o), 2em 7em var(--o), 3em 7em var(--g), 4em 7em var(--k), 5em 7em var(--o), 6em 7em var(--o), 7em 7em var(--o), 8em 7em var(--o), 9em 7em var(--o), 10em 7em var(--g), 11em 7em var(--k), 12em 7em var(--o), 13em 7em var(--o), 14em 7em var(--k),
+    /* row  8 */ 0em 8em var(--k), 1em 8em var(--c), 2em 8em var(--c), 3em 8em var(--o), 4em 8em var(--o), 5em 8em var(--o), 6em 8em var(--o), 7em 8em var(--p), 8em 8em var(--o), 9em 8em var(--o), 10em 8em var(--o), 11em 8em var(--o), 12em 8em var(--c), 13em 8em var(--c), 14em 8em var(--k),
+    /* row  9 */ 1em 9em var(--k), 2em 9em var(--c), 3em 9em var(--c), 4em 9em var(--c), 5em 9em var(--c), 6em 9em var(--k), 7em 9em var(--c), 8em 9em var(--k), 9em 9em var(--c), 10em 9em var(--c), 11em 9em var(--c), 12em 9em var(--c), 13em 9em var(--k),
+    /* row 10 */ 2em 10em var(--k), 3em 10em var(--k), 4em 10em var(--c), 5em 10em var(--c), 6em 10em var(--c), 7em 10em var(--c), 8em 10em var(--c), 9em 10em var(--c), 10em 10em var(--c), 11em 10em var(--k), 12em 10em var(--k), 15em 10em var(--k), 16em 10em var(--k),
+    /* row 11 */ 2em 11em var(--k), 3em 11em var(--o), 4em 11em var(--o), 5em 11em var(--c), 6em 11em var(--c), 7em 11em var(--c), 8em 11em var(--c), 9em 11em var(--c), 10em 11em var(--o), 11em 11em var(--o), 12em 11em var(--k), 14em 11em var(--k), 15em 11em var(--d), 16em 11em var(--o), 17em 11em var(--k),
+    /* row 12 */ 1em 12em var(--k), 2em 12em var(--o), 3em 12em var(--d), 4em 12em var(--o), 5em 12em var(--c), 6em 12em var(--c), 7em 12em var(--c), 8em 12em var(--c), 9em 12em var(--c), 10em 12em var(--o), 11em 12em var(--d), 12em 12em var(--o), 13em 12em var(--k), 15em 12em var(--k), 16em 12em var(--o), 17em 12em var(--k),
+    /* row 13 */ 1em 13em var(--k), 2em 13em var(--o), 3em 13em var(--o), 4em 13em var(--o), 5em 13em var(--o), 6em 13em var(--c), 7em 13em var(--c), 8em 13em var(--c), 9em 13em var(--o), 10em 13em var(--o), 11em 13em var(--o), 12em 13em var(--o), 13em 13em var(--k), 15em 13em var(--k), 16em 13em var(--o), 17em 13em var(--k),
+    /* row 14 */ 0em 14em var(--k), 1em 14em var(--o), 2em 14em var(--d), 3em 14em var(--o), 4em 14em var(--o), 5em 14em var(--o), 6em 14em var(--c), 7em 14em var(--c), 8em 14em var(--c), 9em 14em var(--o), 10em 14em var(--o), 11em 14em var(--o), 12em 14em var(--d), 13em 14em var(--o), 14em 14em var(--k), 16em 14em var(--k), 17em 14em var(--o), 18em 14em var(--k),
+    /* row 15 */ 0em 15em var(--k), 1em 15em var(--o), 2em 15em var(--o), 3em 15em var(--o), 4em 15em var(--o), 5em 15em var(--o), 6em 15em var(--o), 7em 15em var(--c), 8em 15em var(--o), 9em 15em var(--o), 10em 15em var(--o), 11em 15em var(--o), 12em 15em var(--o), 13em 15em var(--o), 14em 15em var(--k), 16em 15em var(--k), 17em 15em var(--o), 18em 15em var(--k),
+    /* row 16 */ 0em 16em var(--k), 1em 16em var(--o), 2em 16em var(--o), 3em 16em var(--o), 4em 16em var(--k), 5em 16em var(--c), 6em 16em var(--c), 7em 16em var(--k), 8em 16em var(--c), 9em 16em var(--c), 10em 16em var(--k), 11em 16em var(--o), 12em 16em var(--o), 13em 16em var(--o), 14em 16em var(--k), 15em 16em var(--k), 16em 16em var(--o), 17em 16em var(--k),
+    /* row 17 */ 1em 17em var(--k), 2em 17em var(--k), 3em 17em var(--k), 4em 17em var(--k), 5em 17em var(--k), 6em 17em var(--k), 7em 17em var(--k), 8em 17em var(--k), 9em 17em var(--k), 10em 17em var(--k), 11em 17em var(--k), 12em 17em var(--k), 13em 17em var(--k), 14em 17em var(--k), 15em 17em var(--k), 16em 17em var(--k);
+}
+
+/* Blink: a second layer paints fur over the open eyes and a black line where
+   they close. It is invisible most of the time and shows for a moment every
+   five seconds. */
+.pixel-cat::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1em;
+  height: 1em;
+  box-shadow:
+    3em 6em var(--o), 4em 6em var(--o), 10em 6em var(--o), 11em 6em var(--o),
+    3em 7em var(--k), 4em 7em var(--k), 10em 7em var(--k), 11em 7em var(--k);
+  opacity: 0;
+  animation: cat-blink 5s steps(1, end) infinite;
+}
+
+@keyframes cat-blink {
+  92% { opacity: 1; }
+  96% { opacity: 0; }
+}
+
+.hello {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+}
+
+.hello > div {
+  flex: 1 1 240px;
+}
+
+
+/* 8. UPDATES LOG AND HIT COUNTER ------------------------------------------
+   Newest first, as homepage logs were. A visitor reads the ending first. */
+.updates {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.updates li {
+  padding: 8px 0;
+  border-bottom: 1px dashed #CC9966;
+}
+
+.updates time {
+  display: block;
+  font: bold 13px/1.5 Verdana, Tahoma, sans-serif;
+  color: var(--rust);
+}
+
+.counter {
+  margin: 18px 0 0;
+  text-align: center;
+  color: var(--paper);
+  font: 14px/1.6 Verdana, Tahoma, sans-serif;
+}
+
+.digits {
+  display: inline-flex;
+  gap: 2px;
+  vertical-align: middle;
+}
+
+.digits span {
+  padding: 1px 5px;
+  font: bold 20px/1.2 "Courier New", Courier, monospace;
+  color: var(--marigold);
+  background: #000000;
+  border: 1px solid var(--chrome-dark);
+}
+
+
+/* 9. FOOTER AND BADGES ----------------------------------------------------
+   88x31 pixels was the standard size for the small buttons homepage makers
+   swapped and collected. These are rebuilt in CSS and marked aria-hidden,
+   because they are decoration; the footer text says the same things. */
+.footer {
+  margin-top: 20px;
+  text-align: center;
+  color: var(--paper);
+  font: 13px/1.6 Verdana, Tahoma, sans-serif;
+}
+
+.footer p {
+  margin: 6px 0;
+}
+
+.footer a {
+  color: var(--marigold);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 0 0 12px;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 31px;
+  overflow: hidden;
+  text-align: center;
+  font: bold 10px/1.05 Verdana, Tahoma, sans-serif;
+  border: 1px solid #000000;
+}
+
+.badge--notepad { color: #000066; background: linear-gradient(#FFFFFF, #CCCCCC); }
+.badge--800     { color: #FFFFFF; background: linear-gradient(#336699, #003366); }
+.badge--ring    { color: #330066; background: linear-gradient(var(--marigold), var(--orange)); }
+.badge--cats    { color: #FFFF00; background: #000000; border-color: #FF9900; }
+
+/* "best viewed at 800x600" becomes a different joke on a phone. */
+.best-viewed::after {
+  content: "best viewed at 800x600";
+}
+
+@media (max-width: 640px) {
+  .best-viewed::after {
+    content: "best viewed at 800x600 (you are holding a screen nobody in 1998 imagined)";
+  }
+}
+
+
+/* 10. POEMS ---------------------------------------------------------------
+   Each poem has a "keep a copy" checkbox. Ticking it freezes the poem's
+   decay exactly where it is: a copy keeps the damage too. CSS counters add
+   up the ticked boxes, so the page can say how many copies you kept. Nothing
+   is saved anywhere; reload the page and your copies are gone. */
+.poems {
+  counter-reset: kept;
+}
+
+.poem {
+  margin: 0;
+  padding: 14px 18px;
+  background: #FFFFFF;
+  border: 2px dashed var(--rust);
+}
+
+.poem-date {
+  font: 13px/1.5 Verdana, Tahoma, sans-serif;
+  color: var(--chrome-dark);
+}
+
+.poem-body {
+  margin: 12px 0 0;
+  font-size: 19px;
+  line-height: 1.6;
+  white-space: pre-line;  /* line breaks in the HTML become line breaks */
+}
+
+/* Lines the archive could not save: drawn as the empty boxes ("tofu") a
+   browser shows when it has no glyph for a character. */
+.lost {
+  color: var(--chrome-dark);
+  letter-spacing: 2px;
+}
+
+.keep-box {
+  width: 20px;
+  height: 20px;
+  margin: 0 6px 0 0;
+  vertical-align: middle;
+  accent-color: var(--rust);
+}
+
+.keep-box:checked {
+  counter-increment: kept;
+}
+
+.keep-label {
+  font: 14px/1.5 Verdana, Tahoma, sans-serif;
+  color: var(--rust);
+  cursor: pointer;
+}
+
+/* The ticked poem stops decaying and gets a dashed frame, like a photocopy. */
+.keep-box:checked ~ .poem-body {
+  animation-play-state: paused;
+  outline: 2px dashed var(--chrome-dark);
+  outline-offset: 6px;
+}
+
+.keep-box:checked + .keep-label::after {
+  content: ": kept, exactly as it looked when you ticked the box";
+}
+
+.kept-count::before {
+  content: counter(kept);
+  font-weight: bold;
+}
+
+
+/* 11. PIXEL (BROKEN IMAGES) -----------------------------------------------
+   These <img> tags point to files that really do not exist. The browser
+   shows its broken-image fallback and the alt text, which is the only part
+   of each photo that survived. The styles make that fallback readable. */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 18px;
+}
+
+.gallery figure {
+  margin: 0;
+}
+
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  padding: 8px;
+  overflow: hidden;
+  font: italic 15px/1.45 "Times New Roman", Times, serif;
+  color: #333333;
+  background: #FFFFFF;
+  border: 2px inset var(--chrome);
+}
+
+.gallery figcaption {
+  margin-top: 6px;
+  font: 13px/1.5 Verdana, Tahoma, sans-serif;
+  color: var(--rust);
+}
+
+
+/* 12. LINKS --------------------------------------------------------------- */
+.link-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link-list li {
+  margin: 0 0 16px;
+}
+
+.link-list a {
+  font: bold 16px/1.5 Verdana, Tahoma, sans-serif;
+}
+
+.link-list .desc {
+  display: block;
+}
+
+.link-list + h2 {
+  margin-top: 22px;
+}
+
+
+/* 13. GUESTBOOK -----------------------------------------------------------
+   Entries are numbered with a CSS counter. The spam sits inside a closed
+   <details>; elements that are not rendered do not count, so opening it
+   changes the numbering of every entry after it. */
+.entries {
+  counter-reset: entry;
+}
+
+.entry {
+  counter-increment: entry;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  background: #FFFFFF;
+  border: 3px groove var(--marigold);
+}
+
+.entry-head {
+  margin: 0 0 4px;
+  font: 13px/1.5 Verdana, Tahoma, sans-serif;
+}
+
+.entry-head::before {
+  content: "#" counter(entry) "  ";
+  color: var(--chrome-dark);
+}
+
+.entry-head b {
+  color: var(--rust);
+}
+
+.entry p {
+  margin: 0;
+}
+
+.spam {
+  margin: 0 0 12px;
+  padding: 8px 14px;
+  background: #FFFFFF;
+  border: 1px dotted var(--chrome-dark);
+}
+
+.spam summary {
+  cursor: pointer;
+  font: 14px/1.6 Verdana, Tahoma, sans-serif;
+  color: var(--rust);
+}
+
+.spam .entry {
+  border-style: dotted;
+  border-color: var(--chrome);
+  color: #666666;
+}
+
+.sign label {
+  display: block;
+  margin: 10px 0 4px;
+  font: bold 14px/1.4 Verdana, Tahoma, sans-serif;
+  color: var(--rust);
+}
+
+.sign input[type="text"],
+.sign textarea {
+  width: 100%;
+  max-width: 480px;
+  padding: 6px;
+  font: 16px/1.4 "Times New Roman", Times, serif;
+  border: 2px inset var(--chrome);
+}
+
+.sign button {
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 6px 16px;
+  font: 15px/1.2 Verdana, Tahoma, sans-serif;
+  color: #000000;
+  background: var(--chrome);
+  border: 2px outset var(--chrome);
+  cursor: pointer;
+}
+
+.sign button:active {
+  border-style: inset;
+}
+
+/* Hidden until the visitor starts typing. :placeholder-shown is true only
+   while the textarea is empty, so :not(:placeholder-shown) means
+   "someone has written something". */
+.nobody {
+  display: none;
+  max-width: 480px;
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  font: 13px/1.5 Arial, Helvetica, sans-serif;
+  background: #FFFFFF;
+  border: 1px solid var(--chrome-dark);
+}
+
+.sign textarea:not(:placeholder-shown) ~ .nobody {
+  display: block;
+}
+
+
+/* 14. WEBRING -------------------------------------------------------------
+   A webring joined homepages in a loop: each one showed prev, next and
+   random buttons that led to the other members. */
+.ring {
+  margin: 0 0 12px;
+  padding: 14px;
+  text-align: center;
+  background: #FFFFFF;
+  border: 4px double var(--rust);
+}
+
+.ring-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.ring-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 14px;
+  font: 15px/1.2 Verdana, Tahoma, sans-serif;
+  color: #000000;
+  text-decoration: none;
+  background: var(--chrome);
+  border: 2px outset var(--chrome);
+}
+
+/* CSS-ONLY "RANDOM". Four links sit on top of each other. Each takes the top
+   spot for a quarter of a 0.6 second cycle (z-index is animated in steps),
+   so whichever one is on top when you click is where you go. The time of
+   your click is the random number. Only the first is keyboard-focusable, so
+   keyboard users get one predictable destination instead of four tab stops. */
+.ring-random {
+  position: relative;
+  display: inline-flex;
+}
+
+.ring-random a {
+  position: relative;
+  z-index: 1;
+  animation: shuffle .6s steps(1, end) infinite;
+}
+
+.ring-random a + a {
+  position: absolute;
+  inset: 0;
+}
+
+.ring-random a:nth-child(2) { animation-delay: -.15s; }
+.ring-random a:nth-child(3) { animation-delay: -.3s; }
+.ring-random a:nth-child(4) { animation-delay: -.45s; }
+
+@keyframes shuffle {
+  0%  { z-index: 4; }
+  25% { z-index: 1; }
+}
+
+.members {
+  width: 100%;
+  border-collapse: collapse;
+  font: 14px/1.45 Verdana, Tahoma, sans-serif;
+}
+
+.members th,
+.members td {
+  padding: 8px 8px 8px 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px dashed #CC9966;
+}
+
+.members th {
+  color: var(--rust);
+}
+
+.members code {
+  font: 13px/1.4 "Courier New", Courier, monospace;
+  background: #FFFFFF;
+  padding: 1px 4px;
+  border: 1px solid var(--chrome);
+}
+
+
+/* 15. ABOUT ---------------------------------------------------------------
+   Each answer has two versions: what marigold wrote then, and what the
+   archive knows now. Hovering a row, or focusing it with Tab, swaps them. */
+.about-table {
+  width: 100%;
+  margin: 0 0 16px;
+  border-collapse: collapse;
+}
+
+.about-table th {
+  width: 34%;
+  padding: 10px 12px 10px 0;
+  text-align: left;
+  vertical-align: top;
+  font: bold 14px/1.5 Verdana, Tahoma, sans-serif;
+  color: var(--rust);
+  border-bottom: 1px dashed #CC9966;
+}
+
+.about-table td {
+  padding: 10px 0;
+  border-bottom: 1px dashed #CC9966;
+  cursor: help;
+}
+
+.about-table .now {
+  display: none;
+  padding: 1px 6px;
+  font: 14px/1.5 Arial, Helvetica, sans-serif;
+  background: #FFFFFF;
+  border: 1px solid var(--chrome-dark);
+}
+
+.about-table tr:hover .then,
+.about-table tr:focus-within .then {
+  display: none;
+}
+
+.about-table tr:hover .now,
+.about-table tr:focus-within .now {
+  display: inline-block;
+}
+
+/* Notes in the archive's voice inside marigold's pages. */
+.archive-note {
+  padding: 6px 10px;
+  font: 13px/1.5 Arial, Helvetica, sans-serif;
+  background: #FFFFFF;
+  border: 1px solid var(--chrome-dark);
+}
+
+
+/* 16. LOADING SCREEN (index only) -----------------------------------------
+   The one orchestrated moment on arrival: the browser tries the real server,
+   fails, and falls back to the copy. Each line appears in turn, then the
+   whole layer fades and becomes visibility: hidden, so it can't block clicks.
+   It is aria-hidden, because the banner under it says the same thing. */
+.loading {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  color: #000000;
+  background: #FFFFFF;
+  font: 16px/1.7 Arial, Helvetica, sans-serif;
+  animation: loading-out .4s 2.6s forwards;
+}
+
+.loading p {
+  margin: 0;
+  opacity: 0;
+  animation: appear 0s forwards;
+}
+
+.loading p:nth-child(1) { animation-delay: .1s; }
+.loading p:nth-child(2) { animation-delay: .9s; font-weight: bold; }
+.loading p:nth-child(3) { animation-delay: 1.7s; }
+
+@keyframes appear {
+  to { opacity: 1; }
+}
+
+@keyframes loading-out {
+  to { opacity: 0; visibility: hidden; }
+}
+
+
+/* 17. SMALL SCREENS AND REDUCED MOTION ------------------------------------ */
+@media (max-width: 640px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 32px;  /* wide enough for each square bullet to sit in the gap */
+  }
+
+  .cat-frame {
+    font-size: 8px;
+  }
+
+  .members thead {
+    display: none;
+  }
+
+  .members tr {
+    display: grid;
+    padding: 8px 0;
+    border-bottom: 1px dashed #CC9966;
+  }
+
+  .members td {
+    padding: 2px 0;
+    border: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading {
+    display: none;
+  }
+
+  .construction,
+  .blink,
+  .pixel-cat::after {
+    animation: none;
+  }
+
+  .marquee {
+    white-space: normal;
+  }
+
+  .marquee p {
+    padding: 0 10px;
+    animation: none;
+  }
+}

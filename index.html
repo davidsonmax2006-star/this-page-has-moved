@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>~*~ marigold's homepage ~*~</title>
+  <meta name="description" content="this page has moved: a web-artwork about link rot. A homepage from 1998 that decays while you look at it.">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/homepage.css">
+</head>
+
+<!--
+  this page has moved
+  a web-artwork about link rot, in HTML and CSS only (no JavaScript)
+  =====================================================================
+  index.html is the front door: marigold's homepage, shown as a copy that
+  an archive saved the night before the server was switched off.
+
+  Three systems from css/base.css run on this page:
+    class="rot"     the block decays over a few minutes; hover or keyboard
+                    focus pauses it, but nothing reverses it
+    class="ghosts"  links you have already visited turn the colour of the
+                    panel behind them and vanish
+    data-status     hovering a link shows its old address, and what became
+                    of it, in the grey bar at the bottom of the window
+
+  The banner, header, navigation and footer are copied into every page by
+  hand. Static HTML has no "include", and marigold copied them by hand too.
+-->
+
+<body class="marigold">
+
+  <!-- LOADING SCREEN
+       Plays once on arrival, then hides itself (see homepage.css, section 16).
+       aria-hidden because the banner below gives the same information. -->
+  <div class="loading" aria-hidden="true">
+    <div>
+      <p>Connecting to freehomes.net…</p>
+      <p>The server at freehomes.net can't be found.</p>
+      <p>Opening a copy saved on 25 Oct 2009…</p>
+    </div>
+  </div>
+
+  <!-- CACHED-COPY BANNER: the archive speaking, not marigold -->
+  <p class="cached">This is a copy of <b>http://freehomes.net/Meadow/Petal/4040/</b>, saved on 25 Oct 2009 at 23:59 GMT, the night before the server was switched off. The original page no longer exists. <a href="archive.html">About this copy</a></p>
+
+  <div class="frame">
+
+    <!-- HEADER: title, hazard tape and the scrolling welcome -->
+    <header>
+      <h1 class="site-title">~*~ marigold's homepage ~*~</h1>
+      <p class="tagline">my own little corner of the web</p>
+      <div class="construction"><span>sorry!! this page is always under construction</span></div>
+      <!-- The marquee repeats the welcome text, so screen readers skip it -->
+      <div class="marquee" aria-hidden="true">
+        <p>welcome to my homepage!!! ~ you are visitor no. 000404 ~ sign my guestbook before you go ~ pixel says meow ~ i update this every week (nearly)</p>
+      </div>
+    </header>
+
+    <div class="columns">
+
+      <!-- NAVIGATION
+           class="ghosts": every page you reach by clicking disappears from
+           this list, including the one you are on. -->
+      <nav class="nav panel ghosts" aria-label="marigold's pages">
+        <h2>go to...</h2>
+        <ul>
+          <li><a href="index.html" aria-current="page" data-status="http://freehomes.net/Meadow/Petal/4040/index.html (you are here)">home</a></li>
+          <li><a href="poems.html" data-status="http://freehomes.net/Meadow/Petal/4040/poems.html (text saved in 2010, some lines lost)">my poems</a></li>
+          <li><a href="cat.html" data-status="http://freehomes.net/Meadow/Petal/4040/pixel.html (text saved, all 6 photos lost)">pixel (my cat)</a></li>
+          <li><a href="links.html" data-status="http://freehomes.net/Meadow/Petal/4040/links.html (saved; most of the links in it are dead)">cool links!!</a></li>
+          <li><a href="guestbook.html" data-status="http://freehomes.net/cgi-bin/guestbook.pl?id=4040 (script deleted in 2009, entries saved as text)">sign my guestbook</a></li>
+          <li><a href="webring.html" data-status="http://www.meadowring.net/ (ring of 40 homepages; 1 still online)">the meadow ring</a></li>
+          <li><a href="about.html" data-status="http://freehomes.net/Meadow/Petal/4040/about.html (saved)">about me</a></li>
+        </ul>
+        <p class="extra small">
+          <a href="source.html" data-status="view-source:http://freehomes.net/Meadow/Petal/4040/index.html">view source</a><br>
+          <a href="archive.html" data-status="The archive: every saved copy of this page, 1998 to now">the archive</a>
+        </p>
+      </nav>
+
+      <main class="content">
+
+        <!-- HELLO: the cat is pure CSS (homepage.css, section 7).
+             role="img" + aria-label give the drawing a text description. -->
+        <section class="panel hello">
+          <div class="cat-frame rot rot--slow" style="--rot-delay: 30s" role="img" aria-label="Pixel art of pixel the cat: an orange tabby with green eyes, sitting with her tail curled round.">
+            <div class="pixel-cat"></div>
+          </div>
+          <!-- --rot-delay staggers the decay so the page falls apart unevenly -->
+          <div class="rot" style="--rot-delay: 20s">
+            <h2>hi!! <span class="blink">new!</span></h2>
+            <p>i'm marigold and this is my homepage. i made it myself in notepad (it took FOREVER). this is my cat <b>pixel</b>. she sleeps on top of the monitor because it's the warmest place in the house.</p>
+            <p>on here you can read my poems, see pictures of pixel, find cool links and sign my guestbook. please sign it!!!</p>
+          </div>
+        </section>
+
+        <!-- UPDATES: newest first, so the visitor reads the ending first.
+             Each entry decays on its own timer. -->
+        <section class="panel">
+          <h2>updates</h2>
+          <ul class="updates">
+            <li class="rot" style="--rot-delay: 2s"><time datetime="2009-10-25">25/10/2009</time> they're switching freehomes off tomorrow. i tried to save everything but i don't know where to put it. if you're reading this, hi. thank you for visiting.</li>
+            <li class="rot" style="--rot-delay: 40s"><time datetime="2006-03-14">14/03/2006</time> i'm on myspace now!! my band has songs up there. i probably won't update this much any more</li>
+            <li class="rot rot--fast" style="--rot-delay: 10s"><time datetime="2004-09-02">02/09/2004</time> new poem: "ctrl+z". also pixel is 8 now. she says hi</li>
+            <li class="rot" style="--rot-delay: 60s"><time datetime="2001-06-19">19/06/2001</time> i made a guestbook!!! sign it</li>
+            <li class="rot rot--fast" style="--rot-delay: 25s"><time datetime="1999-11-30">30/11/1999</time> joined the meadow ring :) the buttons are at the bottom</li>
+            <li class="rot rot--slow"><time datetime="1998-02-08">08/02/1998</time> my homepage is born!!! it is under construction</li>
+          </ul>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- FOOTER: also class="ghosts". Its --panel is the night colour, so a
+         visited link here sinks into the starry background. -->
+    <footer class="footer ghosts" style="--panel: var(--night)">
+      <p class="counter">you are visitor no.
+        <span class="digits"><span>0</span><span>0</span><span>0</span><span>4</span><span>0</span><span>4</span></span>
+      </p>
+      <div class="badges" aria-hidden="true">
+        <span class="badge badge--notepad">made with<br>notepad</span>
+        <span class="badge badge--800">best viewed<br>800 x 600</span>
+        <span class="badge badge--ring">meadow ring<br>member</span>
+        <span class="badge badge--cats">cats rule!!</span>
+      </div>
+      <p>the meadow ring:
+        <a href="404.html" data-status="http://www.meadowring.net/prev?id=4040 (404 Not Found)">&laquo; prev</a> |
+        <a href="webring.html" data-status="http://www.meadowring.net/list (saved as a copy, 2010)">list</a> |
+        <a href="parked.html" data-status="http://www.meadowring.net/next?id=4040 (domain for sale)">next &raquo;</a>
+      </p>
+      <p>
+        <a href="404.html" data-status="mailto:marigold@freehomes.net (550: mailbox unavailable)">email me!</a> |
+        last updated 25/10/2009 |
+        <span class="best-viewed"></span>
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- STATUS BAR: says "Done" until a link is hovered (base.css, section 5) -->
+  <div class="status-bar" aria-hidden="true">Done</div>
+
+</body>
+</html>
