@@ -2,7 +2,7 @@
 
 A web-artwork about link rot, made for MA1800 Introduction to Digital Media Practice (Web-Art Project, Term 1). It is written in HTML and CSS only, with no JavaScript.
 
-Live site on GitHub Pages: add the address here once the repository is published.
+Live site on GitHub Pages: https://davidsonmax2006-star.github.io/this-page-has-moved/
 
 ## The idea
 
